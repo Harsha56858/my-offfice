@@ -1,5 +1,7 @@
 # Agent team
 
+**[Try the live demo](https://harsha56858.github.io/my-offfice/)** (a recorded sample run in your browser: no AI, no accounts, nothing is posted)
+
 You write one request. A lead agent divides it among specialists, they work at the same time, big parts are
 divided again among sub-agents, and the lead combines everything into one answer.
 
@@ -91,6 +93,10 @@ Choose an agent in **View their work** (or click a character). The camera films 
 - The brain online is the Claude API, which is paid per use. Claude Code and **My videos** stay on the PC.
 - On Render's free plan the app sleeps when unused and forgets the outbox and results when it restarts. Run only one copy for your accounts at a time, so a comment is not answered twice.
 - To log in to YouTube online, use a Google client of type "Web application" with the redirect `https://YOUR-NAME.onrender.com/oauth/youtube`. Copying the `YT_` values from your PC needs no new login.
+
+## The live demo
+
+`python demo/build.py SOME_NEW_FOLDER` records the free demo and builds it as a plain website. It reads no keys, accounts or saved data. The result is published from the `gh-pages` branch.
 
 ## Licence
 

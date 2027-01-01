@@ -167,6 +167,45 @@ class ClaudeCodeBrain:
         return str(data.get("result") or "").strip()
 
 
+SAMPLES = {
+    "Researcher": """With a real brain, this agent searches the web and gives links.
+
+### Three angles to compare
+- **Behind the scenes:** show the agents at work, not the finished post.
+- **One request, many workers:** one sentence goes in, a full plan comes out.
+- **Before and after:** the same task by hand, then with the team.
+
+**Pick:** one request, many workers. It is clear in the first three seconds.""",
+    "Content writer": """**Hook (0 to 3 seconds):** I gave one sentence to ten workers. None of them are human.
+
+**Scene 1:** The lead reads the request and divides it.
+
+**Scene 2:** The researcher, the writer and the designers work at the same time.
+
+**Scene 3:** The finished reel waits for my approval. Nothing is posted without me.
+
+**Ending:** Which job would you give them first?""",
+    "Money agent": """### Three honest ways to start
+- **Edit for others:** offer one short sample video to a local business.
+- **Templates:** sell the layouts you already use.
+- **Teaching:** run a small paid session on how you make your videos.
+
+**Pitch to send:** Hello, I make short videos for small businesses. May I make one sample for you this week?
+
+Income is never promised. Test one idea first.""",
+    "final answer": """Your reel is ready to check.
+
+### What the team made
+- **Angle:** one request, many workers
+- **Script:** a hook, three scenes and a question at the end
+- **Cover and video:** made without paid AI
+- **Posts:** one for Instagram and one for YouTube, both waiting for you
+
+### Your next step
+Open **To approve** in the outbox. Read each post, change what you like, then approve or dismiss it.""",
+}
+
+
 class DemoBrain:
     """Scripted answers, so the whole system can be seen working for free. Uses no AI."""
     delay = 1.0
@@ -199,7 +238,7 @@ class DemoBrain:
         }.get(tag)
         if schema:
             return schema.model_validate(canned)
-        return f"**Demo text, not written by AI.** This is where the {tag or 'agent'} result appears."
+        return f"**Sample text, not written by AI.** {SAMPLES.get(tag, 'The result of this job appears here.')}"
 
     @staticmethod
     def _t(key, role, title, deps, split=False):
