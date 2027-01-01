@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent team</title>
+<style>
+:root{--ink:#0b1b3f;--soft:#55617d;--line:#d9deea;--bg:#f3f6fc;--card:#fff;--blue:#2156f5;--blue-bg:#e9eeff;--red:#c9252b;--red-bg:#fdecec;--green:#137547;--amber:#8a5a00;--amber-bg:#fff4d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,"Nirmala UI",sans-serif}
+button,textarea,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.main:hover{background:#1745cf}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #9db4ff;outline-offset:2px}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0 0 12px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+#links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-left:auto;color:var(--soft);font-size:13px}
+#links b{color:var(--green)}#links i{font-style:normal}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1500px;margin:auto;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;box-shadow:0 2px 10px #0b1b3f0a}
+#ask{grid-column:1/-1}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+select{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+#error{color:var(--red);font-weight:600}
+.right{display:grid;gap:20px;min-width:0}
+#team{grid-column:1/-1}.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:14px}.head h2{margin:0}.head .end{margin-left:auto}
+.bar{flex:1;min-width:120px;max-width:340px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--green);transition:width .4s}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;border-top:4px solid var(--line)}
+.card.working{border-color:#b9c8ff;border-top-color:var(--blue);background:#f6f8ff}.card.done{border-top-color:#1f9d61}.card.failed{border-top-color:var(--red);background:var(--red-bg)}.card.asking{border-top-color:#f2b01e;background:var(--amber-bg)}
+.card.on{box-shadow:0 0 0 2px var(--blue)}
+.who{display:flex;gap:12px;align-items:center;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:12px;font-weight:400;flex:1}.who:focus-visible{outline-offset:-3px}div.who{cursor:default}button.who:hover{background:#2156f50d}
+.face{width:62px;height:62px;border-radius:50%;flex:none;background:#dfe8fb;display:grid;place-items:center;font-weight:700;font-size:20px;margin:0;object-fit:cover}
+.who>span{min-width:0;flex:1}.who strong{display:block;line-height:1.3;overflow-wrap:anywhere}.who small{display:block;color:var(--soft);line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.st{font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--soft)}.st.working{color:var(--blue)}.st.done{color:var(--green)}.st.failed{color:var(--red)}.st.asking{color:var(--amber)}
+.card .row{margin:0;padding:0 12px 12px}.subs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.subs button,.tabs button,.ideas button{border-radius:20px;padding:4px 12px;font-size:13px}.subs button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#mic[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tabs{display:flex;gap:6px}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.by{display:flex;align-items:center;gap:12px}.by .face{width:44px;height:44px;font-size:16px}.by h2{margin:0;line-height:1.3}
+.text{overflow-wrap:anywhere}.text h3{font-size:16px;margin:16px 0 4px}.text p{margin:0 0 10px;white-space:pre-wrap}.text pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:8px}
+.scroll{max-height:560px;overflow:auto}
+img,video{max-width:100%;max-height:380px;border-radius:10px;display:block;margin:8px 0;background:#eef1f7}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.item:last-child{margin:0}
+.post{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}.post img,.post video{width:150px;max-height:266px;object-fit:cover;margin:0;border-radius:12px}.post>div:only-child{grid-column:1/-1}
+.kind{font-size:12.5px;font-weight:700;border-radius:20px;padding:3px 11px;background:var(--blue-bg);color:var(--blue)}.kind.youtube{background:var(--red-bg);color:var(--red)}.kind.reply{background:#e3f5ec;color:var(--green)}
+.quote{background:var(--bg);border-radius:4px 14px 14px;padding:8px 12px;margin:0 0 8px;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.vid{border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0;overflow-wrap:anywhere}.vid strong{display:block;line-height:1.3}.vid .row{margin-top:8px;gap:6px}.vid .row button{padding:6px 10px;font-size:13px}
+.play{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--ink);margin-bottom:8px}.play img,.vid video{width:100%;height:220px;object-fit:contain;margin:0;border-radius:10px;background:var(--ink)}.vid video{margin-bottom:8px}.play span{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);border-radius:20px;padding:3px 13px}
+.care{background:var(--amber-bg);color:var(--amber);border-radius:8px;padding:5px 9px;font-size:13px;margin:6px 0}.ttl{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-weight:600;margin-bottom:8px}.ideas button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.empty{text-align:center;padding:26px 10px;color:var(--soft);margin:0;background:var(--bg);border-radius:12px}
+@media(max-width:480px){.post{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+.muted{color:var(--soft)}.demo{background:var(--amber-bg);color:var(--amber);border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:700}
+.note{font-size:13.5px;margin-top:6px}.note.sent{color:var(--green)}.note.failed,.note.unsure{color:var(--red)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:14px}header{padding:12px 14px}#links{margin-left:0}}
+#office{grid-column:1/-1;position:relative;padding:0;overflow:hidden;height:clamp(420px,70vh,760px);background:#d7e1f6}
+#office canvas{display:block;position:absolute;inset:0}.labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tag{position:absolute;left:0;top:0;background:#fff;border-radius:7px;padding:2px 8px;font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;box-shadow:0 1px 5px #0b1b3f33;border-bottom:3px solid #b9c3d8}
+.tag[hidden]{display:none}.tag b{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis}.tag span{color:var(--soft);font-weight:600}.tag span:empty{display:none}.tag span{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis}.tag.helper{font-size:11px}
+.tag.talking{outline:3px solid #7fa0ff;z-index:999999!important}.tag.working{border-color:var(--blue)}.tag.working span{color:var(--blue)}.tag.done{border-color:#1f9d61}.tag.done span{color:var(--green)}.tag.failed{border-color:var(--red)}.tag.failed span{color:var(--red)}.tag.asking{background:var(--amber);border-color:var(--amber);color:#fff}.tag.asking span{color:#fff}
+#office:fullscreen{height:100vh;border-radius:0;border:0}#view{position:absolute;right:12px;left:12px;bottom:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:none}#view button{pointer-events:auto}#view button[aria-pressed=true]{background:var(--navy,#0b1b3f);color:#fff}#view button{padding:5px 11px;font-size:13px}
+.tag.done,.tag.waiting{display:flex;gap:6px;font-size:11px;padding:1px 7px}.tag.done[hidden],.tag.waiting[hidden]{display:none}
+#office:before,#office:after{content:"";position:absolute;left:0;right:0;height:0;background:#060d20;z-index:1;transition:height .6s;pointer-events:none}#office:before{top:0}#office:after{bottom:0}#office.cinema:before{height:44px}#office.cinema:after{height:56px}#view{z-index:3}
+#office .labels:after{content:"";position:absolute;inset:0 0 auto;height:0}#office.cinema .labels:after{height:150px;background:linear-gradient(#060d20b0,#060d2000)}
+#cc{position:absolute;left:50%;transform:translateX(-50%);bottom:66px;z-index:2;max-width:min(760px,calc(100% - 32px));width:max-content;background:#060d20e0;color:#fff;border-radius:12px;padding:8px 16px;font-size:17px;line-height:1.4;text-align:center;pointer-events:none}#cc[hidden]{display:none}#cc b{color:#ffd166}
+#chatbox h3{margin:0;font-size:16px}#chat{max-height:300px;overflow:auto;display:grid;gap:10px}.said{display:flex;gap:10px;align-items:flex-start}.said .face{width:36px;height:36px;font-size:14px}.said>div{background:var(--bg);border-radius:4px 14px 14px;padding:7px 12px;max-width:720px;min-width:0;overflow-wrap:anywhere}.said.lead>div{background:var(--blue-bg)}.said b{display:block;font-size:13px}
+.film{position:absolute;left:20px;top:58px;z-index:2;color:#fff;text-shadow:0 1px 8px #000c,0 0 3px #000a;pointer-events:none;max-width:calc(100% - 40px)}.film[hidden]{display:none}.film b{display:block;font-size:24px;line-height:1.2}.film span{font-size:16px}
+#view select{padding:5px 9px;font-size:13px;font-weight:600;pointer-events:auto;border-radius:8px}.watchb{margin:0 12px 12px;align-self:flex-start;padding:4px 12px;font-size:13px;border-radius:20px}
+@media(max-width:620px),(pointer:coarse){button,select,summary{min-height:42px}input,textarea,select{font-size:16px}#office button,#office select{min-height:38px}}
+@media(max-width:620px){#office.cinema:after{height:0}.film{left:14px}#cc{top:12px;bottom:auto;font-size:15px;width:calc(100% - 24px);max-width:none}#office.cinema #cc{top:auto;bottom:170px}.film b{font-size:19px}}
+#nogl{padding:24px}
+dialog{border:0;border-radius:14px;padding:22px;width:min(660px,calc(100vw - 24px));max-height:calc(100vh - 40px);color:var(--ink);box-shadow:0 20px 60px #0b1b3f55}dialog::backdrop{background:#0b1b3f88}
+.acc{border-top:1px solid var(--line);padding:14px 0}.acc .row{margin-top:6px}.acc h3{font-size:15.5px;margin:0}.acc p{margin:2px 0 6px}.acc input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font:inherit;margin:3px 0 8px}
+.acc details{margin:6px 0}.acc summary{cursor:pointer;font-weight:600;color:var(--blue)}.acc ol{margin:6px 0;padding-left:20px}.acc .bad{color:var(--red);font-weight:600}
+.pill{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);color:var(--soft)}.pill.on{background:#e3f5ec;color:var(--green)}.pill.problem{background:var(--red-bg);color:var(--red)}.pill.waiting{background:var(--amber-bg);color:var(--amber)}
+#links .pill{white-space:nowrap}#links{align-items:center}
+</style>
+<script type="importmap">{"imports":{"three":"./static/vendor/three.module.js","three/addons/controls/OrbitControls.js":"./static/vendor/OrbitControls.js","three/addons/geometries/RoundedBoxGeometry.js":"./static/vendor/RoundedBoxGeometry.js","three/addons/environments/RoomEnvironment.js":"./static/vendor/RoomEnvironment.js","three/addons/utils/BufferGeometryUtils.js":"./static/vendor/BufferGeometryUtils.js"}}</script>
+<meta name="description" content="Watch ten AI agents divide one task and work together in a 3D office. Open source."><style>#links,#ideas,#mic,#langbox,#ask label:has(#brain){display:none!important}#demonote{margin:0 0 0 auto;max-width:640px;font-size:14.5px}#demonote a{font-weight:600;color:var(--blue)}@media(max-width:900px){#demonote{margin:4px 0 0}header{flex-wrap:wrap}}</style></head>
+<body>
+<header><h1>Agent team</h1><div id="links"></div><p id="demonote"><strong>Live demo.</strong> You will see a recorded sample run, whatever you type. No AI is used and nothing is posted. <a href="https://github.com/Harsha56858/my-offfice">Get the code and run your own</a></p></header>
+<main>
+  <section id="ask">
+    <label for="task"><h2>What should the team do?</h2></label>
+    <textarea id="task" rows="3" placeholder="Example: Research what is trending in AI tools, write a 30 second reel, make the cover and video, and prepare it for Instagram and YouTube."></textarea>
+    <div class="ideas" id="ideas" aria-label="Ideas to start from"></div>
+    <div class="row">
+      <label>Brain <select id="brain"></select></label>
+      <button class="main" id="go">Start the team</button>
+      <button id="mic" aria-pressed="false">Speak your task</button>
+      <label id="langbox">I speak <select id="lang"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option></select></label>
+      <button id="voice" aria-pressed="true"></button>
+      <button id="stop" hidden>Stop</button>
+      <span id="error" role="alert"></span>
+    </div>
+    <p id="heard" class="muted" role="status" style="margin:8px 0 0"></p>
+  </section>
+  <section id="office" aria-label="3D office"><div id="view"><select id="watch" aria-label="View their work"></select><button id="exitfilm" hidden>Exit movie</button><button id="lightb"></button><button id="motion"></button><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button><button id="reset">Reset view</button><button id="fullb">Full screen</button></div></section>
+  <section id="team"><div class="head"><h2>Your team</h2><div class="bar" id="bar" hidden><i></i></div><span id="count" class="muted"></span></div><div id="tree"></div><div id="chatbox" hidden><div class="head" style="margin:18px 0 8px"><h3>Team chat</h3><button id="again" hidden>Play the discussion</button></div><div id="chat"></div></div></section>
+  <section><div class="head"><div class="by"><span id="byface"></span><h2 id="title">Result</h2></div><span class="end" style="display:flex;gap:6px"><button id="read" hidden>Read aloud</button><button id="copy" hidden>Copy text</button></span></div><div id="detail" class="text scroll" aria-live="polite"><p class="empty">The finished answer appears here. Click any agent to see its own work.</p></div></section>
+  <section><div class="head"><h2>Outbox</h2><div class="tabs end" id="tabs"></div></div><p class="muted" style="margin-top:-6px">Nothing is posted until you approve it here.</p><div id="outbox" class="scroll" style="max-height:760px"></div></section>
+</main>
+<dialog id="accounts" aria-labelledby="acctitle"><div class="row" style="margin:0 0 6px;justify-content:space-between"><h2 id="acctitle" style="margin:0">Connect your accounts</h2><button id="accclose">Close</button></div>
+<p class="muted" id="keep">Keys and logins stay in a file on this PC. Type them here, never in a chat.</p><p id="accsaid" role="status"></p><div id="acclist"></div></dialog>
+<script src="./demo.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const LABEL = {waiting:"Waiting",working:"Working",asking:"Needs you",done:"Done",failed:"Failed",skipped:"Skipped",stopped:"Stopped"};
+let team = {}, run = null, picked = "lead", source = null, drafts = {};
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json","X-Agent-Team":"1"}, body:JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "That did not work. Check what you typed.");
+  return data;
+}
+const fail = e => { $("error").textContent = e.message; };
+
+// Small, safe Markdown: text is only ever added as text, never as HTML.
+function inline(parent, text) {
+  text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|https?:\/\/[^\s)<>]+)/g).forEach(part => {
+    let m;
+    if ((m = part.match(/^\*\*(.+)\*\*$/))) parent.append(el("strong", {textContent:m[1]}));
+    else if ((m = part.match(/^\[(.+)\]\((.+)\)$/))) parent.append(el("a", {textContent:m[1], href:m[2], target:"_blank", rel:"noopener noreferrer"}));
+    else if (/^https?:/.test(part)) parent.append(el("a", {textContent:part, href:part, target:"_blank", rel:"noopener noreferrer"}));
+    else parent.append(part);
+  });
+}
+function markdown(box, text) {
+  text.split(/(```[\s\S]*?```)/g).forEach(chunk => {
+    if (chunk.startsWith("```")) { box.append(el("pre", {textContent:chunk.replace(/^```.*\n?|```$/g, "")})); return; }
+    chunk.split(/\n{2,}|\n(?=#{1,4} )|(?<=^#{1,4} .*)\n/m).forEach(block => {
+      if (!block.trim()) return;
+      const h = block.match(/^#{1,4} (.*)/);
+      const e = el(h ? "h3" : "p"); inline(e, h ? h[1] : block.replace(/^[-*] /gm, "• ")); box.append(e);
+    });
+  });
+}
+const mediaView = a => a.library ? el("video", {src:`/library/${a.library}/video`, poster:`/library/${a.library}/thumb`, controls:true, preload:"none"}) : a.kind === "video" ? el("video", {src:"./media/"+a.file+"#t=0.8", controls:true, preload:"metadata"}) : el("img", {src:"./media/"+a.file, alt:"Generated image"});
+
+let roster = [], portraits = {};
+const face = role => portraits[role] ? el("img", {className:"face", src:portraits[role], alt:""}) : el("span", {className:"face", textContent:role === "lead" ? "L" : (team[role] || "?")[0]});
+const seconds = n => n.started ? ` ${Math.round((n.ended || Date.now()/1000) - n.started)}s` : "";
+function status(n) { const s = el("span", {className:"st "+n.status, textContent:LABEL[n.status] + seconds(n)}); s.dataset.time = n.id; return s; }
+const watchButton = role => { const b = el("button", {className:"watchb", textContent:"View their work", onclick:() => { officeView.watch(role); $("office").scrollIntoView({behavior:"smooth", block:"start"}); }}); b.dataset.id = "watch-" + role; return b; };
+function drawTeam() {
+  const focused = document.activeElement?.dataset?.id, pick = (b, n) => { b.dataset.id = n.id; b.setAttribute("aria-pressed", picked === n.id); b.onclick = () => { picked = n.id; draw(); }; return b; };
+  if (!run) {
+    $("tree").replaceChildren(el("div", {className:"cards"}, ...[{role:"lead", name:"Lead agent", does:"divides your request and combines the results"}, ...roster].map(t =>
+      el("div", {className:"card"}, el("div", {className:"who"}, face(t.role), el("span", {}, el("strong", {textContent:t.name}), el("small", {textContent:t.does[0].toUpperCase() + t.does.slice(1)}))), window.officeView ? watchButton(t.role) : null))));
+    $("count").textContent = "The lead picks who is needed."; return;
+  }
+  const below = id => run.nodes.filter(n => n.parent === id).flatMap(n => [n, ...below(n.id)]), title = id => run.nodes.find(x => x.id === id)?.title;
+  const card = n => {
+    const lead = n.id === "lead", waits = n.status === "waiting" && n.depends_on.length ? "Waits for: " + n.depends_on.map(title).join(", ") : "", subs = lead ? [] : below(n.id);
+    const c = el("div", {className:`card ${n.status}${picked === n.id ? " on" : ""}`}, pick(el("button", {className:"who"}, face(n.role), el("span", {}, el("strong", {textContent:n.title}), el("small", {textContent:[lead ? "Divides and combines" : team[n.role], n.note || waits].filter(Boolean).join(" · ")}), status(n))), n));
+    if (window.officeView) c.append(watchButton(n.role));
+    if (subs.length) c.append(el("div", {className:"subs", ariaLabel:"Helpers"}, ...subs.map(s => pick(el("button", {}, s.title + " ", status(s)), s))));
+    [n, ...subs].filter(s => s.status === "asking").forEach(s => c.append(el("div", {className:"row"}, el("button", {className:"main", textContent:"Use paid AI", onclick:() => spend(s.id, true)}), el("button", {textContent:"Make free version", onclick:() => spend(s.id, false)}))));
+    return c;
+  };
+  const used = new Set(run.nodes.map(n => n.role)), spare = roster.filter(t => !used.has(t.role)), top = run.nodes.filter(n => n.id === "lead" || n.parent === "lead");
+  $("tree").replaceChildren(el("div", {className:"cards"}, ...top.map(card)));
+  if (spare.length && run.nodes.length > 1) $("tree").append(el("p", {className:"muted", style:"margin:12px 0 0", textContent:"Not needed this time: " + spare.map(t => t.name).join(", ")}));
+  const jobs = run.nodes.filter(n => n.id !== "lead"), ready = jobs.filter(n => n.status === "done").length;
+  $("bar").hidden = !jobs.length; $("bar").firstChild.style.width = (jobs.length ? ready / jobs.length * 100 : 0) + "%";
+  $("count").textContent = jobs.length ? `${ready} of ${jobs.length} jobs done` : run.state === "running" ? "The lead is making the plan" : "";
+  if (focused) $("tree").querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus();
+}
+let shown = "";
+function drawDetail() {
+  const n = run.nodes.find(x => x.id === picked) || run.nodes[0], lead = n.id === "lead";
+  const text = lead ? (run.answer || n.result) : n.result;
+  const key = JSON.stringify([run.id, n.id, n.status, n.note, text, n.artifacts]);
+  if (key === shown) return; shown = key; // keeps a playing video playing
+  $("title").textContent = lead ? (run.answer ? "Finished answer" : "Lead agent's plan") : n.title;
+  $("byface").replaceChildren(face(n.role)); $("copy").hidden = !text; $("read").hidden = !text || !canTalk; $("read").onclick = () => { if (now?.asked) hush(); else say(n.id, n.role, text, {asked:true}); }; $("copy").textContent = "Copy text"; $("copy").onclick = () => navigator.clipboard.writeText(text).then(() => { $("copy").textContent = "Copied"; }).catch(fail);
+  const box = $("detail"); box.replaceChildren();
+  if (run.demo) box.append(el("p", {}, el("span", {className:"demo", textContent:"Demo: no real AI was used"})));
+  n.artifacts.forEach(a => box.append(mediaView(a)));
+  if (text) markdown(box, text);
+  else box.append(el("p", {className:"empty", textContent:n.note || "Nothing yet."}));
+}
+function draw() {
+  if (!hold) window.officeView?.update(run);
+  drawTeam(); drawDetail();
+  const busy = run.state === "running"; $("go").disabled = busy; $("stop").hidden = !busy;
+}
+const spend = (id, approve) => api(`/api/runs/${run.id}/spend/${encodeURIComponent(id)}`, {approve}).catch(fail);
+
+let box2 = null, library = [], group = "All";
+function videoCard(v) {
+  const c = el("div", {className:"vid"}), view = el("button", {className:"play", ariaLabel:"Play " + v.title}, el("img", {src:`/library/${v.id}/thumb`, loading:"lazy", alt:""}), el("span", {textContent:"▶"}));
+  view.onclick = () => { const p = el("video", {src:`/library/${v.id}/video`, controls:true, autoplay:true}); document.querySelectorAll(".vid video").forEach(x => x.pause()); view.replaceWith(p); p.focus(); };
+  const said2 = el("div", {className:"note", role:"status"}), act = (path, ok) => async e => { e.target.disabled = true; try { await ok(api(`/api/library/${v.id}/${path}`, {})); } catch (x) { said2.textContent = x.message; } e.target.disabled = false; };
+  c.append(v.missing ? el("p", {className:"empty", textContent:"This video was moved or deleted."}) : view, el("strong", {textContent:v.title}));
+  if (v.note) c.append(el("div", {className:"care", textContent:v.note}));
+  if (!v.missing) c.append(el("div", {className:"row"},
+    el("button", {className:"main", textContent:"Prepare for YouTube", onclick:act("youtube", async job => { await job; box2 = "open"; await drawOutbox(); $("outbox").scrollTop = 0; })}),
+    el("button", {className:"main", textContent:"Prepare for Instagram", onclick:act("instagram", async job => { await job; box2 = "open"; await drawOutbox(); $("outbox").scrollTop = 0; })}),
+    el("button", {textContent:"Open folder", title:"Copies the caption and opens the folder on this PC, to post it by hand", onclick:act("show", async job => { await job; await navigator.clipboard.writeText(v.text); said2.textContent = "Caption copied and folder opened."; })})), said2);
+  return c;
+}
+function drawLibrary(box) {
+  const shownNow = library.filter(v => group === "All" || v.group === group);
+  box.replaceChildren(el("div", {className:"ideas", style:"margin:0 0 12px"}, ...["All", ...new Set(library.map(v => v.group))].map(g => { const b = el("button", {textContent:g, onclick:() => { group = g; drawLibrary(box); }}); b.setAttribute("aria-pressed", g === group); return b; })), el("div", {className:"vids"}, ...shownNow.map(videoCard)));
+}
+async function drawOutbox() {
+  const all = await api("/api/outbox"), box = $("outbox"), isOpen = i => ["waiting","failed"].includes(i.state);
+  if (box.contains(document.activeElement) && ["TEXTAREA","INPUT"].includes(document.activeElement.tagName)) return;
+  const open = all.filter(isOpen), items = box2 === "open" ? open : all.filter(i => !isOpen(i)), demos = open.filter(i => i.demo);
+  box2 ??= library.length && open.length === demos.length ? "mine" : "open";
+  $("tabs").replaceChildren(...[["mine", "My videos", library.length], ["open", "To approve", open.length], ["old", "Finished", all.length - open.length]].map(([id, name, n]) => { const b = el("button", {textContent:`${name} (${n})`, onclick:() => { box2 = id; drawOutbox().catch(fail); }}); b.setAttribute("aria-pressed", box2 === id); return b; }));
+  if (box2 === "mine") { if (box.dataset.view !== "mine") { box.dataset.view = "mine"; if (library.length) drawLibrary(box); else box.replaceChildren(el("p", {className:"empty", textContent:"No videos listed yet."})); } return; }
+  box.dataset.view = box2;
+  if (!items.length) { box.replaceChildren(el("p", {className:"empty", textContent:box2 === "open" ? "Nothing to approve. Posts and replies your agents prepare will wait here." : "Nothing finished yet."})); return; }
+  box.replaceChildren(...items.map(i => {
+    const live = isOpen(i), name = {instagram:"Instagram post", youtube:"YouTube upload", reply:"Comment reply"}[i.kind], side = el("div");
+    const card = el("div", {className:"item"}, el("div", {className:"row", style:"margin:0 0 10px"}, el("span", {className:"kind "+i.kind, textContent:name}), i.demo ? el("span", {className:"demo", textContent:"Demo"}) : null));
+    const head = live && i.kind === "youtube" ? el("input", {value:drafts[i.id + "t"] ?? i.extra.title, maxLength:100, ariaLabel:"Video title", className:"ttl", oninput:() => drafts[i.id + "t"] = head.value}) : null;
+    if (head) side.append(head); else if (i.extra.title) side.append(el("strong", {style:"display:block;margin-bottom:6px", textContent:i.extra.title}));
+    if (live && i.extra.warning) side.append(el("div", {className:"care", textContent:i.extra.warning}));
+    if (i.extra.comment) side.append(el("div", {className:"quote"}, el("strong", {textContent:i.extra.author || "Comment"}), el("div", {textContent:i.extra.comment})));
+    if (live) {
+      const t = el("textarea", {rows:i.kind === "reply" ? 2 : 5, value:drafts[i.id] ?? i.text, oninput:() => drafts[i.id] = t.value});
+      t.setAttribute("aria-label", "Text to post");
+      const p = i.kind === "youtube" ? el("select", {}, ...["private","unlisted","public"].map(v => el("option", {value:v, textContent:v[0].toUpperCase()+v.slice(1)}))) : null;
+      p?.setAttribute("aria-label", "Who can see the video");
+      const act = async approve => {
+        card.querySelectorAll("button").forEach(b => b.disabled = true);
+        if (approve && !i.demo && i.media?.kind === "video") side.append(el("div", {className:"note", role:"status", textContent:"Uploading. This can take a few minutes. Keep the app running."}));
+        try { await api("/api/outbox/"+i.id, {approve, text:t.value, privacy:p?.value || "private", ...(head ? {title:head.value} : {})}); delete drafts[i.id]; delete drafts[i.id + "t"]; } catch (e) { fail(e); }
+        document.activeElement?.blur(); drawOutbox().catch(fail);
+      };
+      if (i.kind === "instagram" && !i.demo) side.append(el("div", {className:"note", textContent:"Instagram has no private option. When you approve, everyone can see it."}));
+      side.append(t, el("div", {className:"row"}, p, el("button", {className:"main", textContent:i.kind === "reply" ? "Approve and reply" : "Approve and post", onclick:() => act(true)}), el("button", {textContent:"Dismiss", onclick:() => act(false)})));
+    } else side.append(el("div", {style:"white-space:pre-wrap;overflow-wrap:anywhere", textContent:i.text}));
+    const word = {sending:"Sending now", dismissed:"Dismissed"}[i.state] || i.note;
+    if (word) side.append(el("div", {className:"note "+i.state, textContent:word}));
+    card.append(el("div", {className:"post"}, i.media && live ? mediaView(i.media) : null, side));
+    return card;
+  }));
+  if (box2 === "open" && demos.length > 1) box.prepend(el("button", {style:"margin-bottom:12px", textContent:`Dismiss all ${demos.length} demo items`, onclick:async e => {
+    e.target.disabled = true; try { for (const d of demos) await api("/api/outbox/"+d.id, {approve:false}); } catch (x) { fail(x); } drawOutbox().catch(fail); }}));
+}
+function follow(id, fresh) {
+  source?.close(); source = new EventSource(`/api/runs/${id}/events`);
+  let waiting = -1;
+  source.onmessage = m => {
+    run = JSON.parse(m.data); narrate(fresh); draw();
+    const ready = run.nodes.filter(n => ["instagram","youtube","replies"].includes(n.role) && n.status === "done").length;
+    if (ready !== waiting) { waiting = ready; drawOutbox().catch(fail); }
+    if (run.state !== "running") source.close();
+  };
+  source.onerror = () => { if (run?.state === "running") fail(new Error("Lost connection to the app. Is it still running?")); };
+}
+// ---------- voice ----------
+const canTalk = "speechSynthesis" in window, Hear = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voiceOn = localStorage.getItem("voice") !== "off", lines = [], heardRun = {}, ear = null;
+const plain = t => t.replace(/```[\s\S]*?```/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/[*_#`>|]/g, "").replace(/\s+/g, " ").trim();
+function voiceFor(role, text) { // each agent keeps its own voice, in the language of the text
+  const lang = /[\u0C00-\u0C7F]/.test(text) ? "te" : /[\u0900-\u097F]/.test(text) ? "hi" : "en", all = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));
+  const best = all.filter(v => /natural/i.test(v.name) && /-(IN|US|GB)/i.test(v.lang)), list = best.length ? best : all, i = ["lead", ...roster.map(t => t.role)].indexOf(role);
+  return {voice:list[i % list.length] || null, lang:{te:"te-IN", hi:"hi-IN", en:"en-IN"}[lang], pitch:[1, 1.12, .92, 1.06, .97][i % 5]};
+}
+let now = null, hold = false, warned = false; // `hold`: the office stays in the meeting until the talk is finished
+const nameOf = (id, role) => role === "lead" ? "Lead" : team[role] || role;
+function hush() { lines = []; const n = now; now = null; clearTimeout(n?.timer); if (canTalk && speechSynthesis.speaking) speechSynthesis.cancel(); spoken(null); endHold(); }
+function endHold() { if (!hold) return; hold = false; if (run) window.officeView?.update(run); }
+function spoken(l) {
+  window.officeView?.talk(l?.id || null); $("read").textContent = l?.asked ? "Stop reading" : "Read aloud";
+  let cc = $("cc"); if (!cc) $("office").append(cc = el("div", {id:"cc"}));
+  cc.hidden = !l; if (l) cc.replaceChildren(el("b", {textContent:nameOf(l.id, l.role) + ": "}), l.text);
+}
+function chat(id, role, text) {
+  const box = $("chat"), last = box.lastElementChild; $("chatbox").hidden = false;
+  if (last?.dataset.who === id) last.querySelector("span").textContent += " " + text;
+  else { const e = el("div", {className:"said" + (role === "lead" ? " lead" : "")}, face(role), el("div", {}, el("b", {textContent:nameOf(id, role)}), el("span", {textContent:text}))); e.dataset.who = id; box.append(e); while (box.children.length > 60) box.firstChild.remove(); }
+  box.scrollTop = box.scrollHeight;
+}
+function next() {
+  if (now) return;
+  const l = now = lines.shift() || null; spoken(l); if (!l) { endHold(); return; }
+  if (hold && !l.talk && !lines.some(x => x.talk)) endHold(); // the meeting is over, back to work
+  const done = () => { if (now !== l) return; clearTimeout(l.timer); now = null; next(); }, quiet = () => { l.timer = setTimeout(done, 900 + l.text.length * 55); }; // subtitles only
+  if (l.chat) chat(l.id, l.role, l.text);
+  if (!canTalk || ear || !(voiceOn || l.asked)) { quiet(); return; }
+  const u = l.u = new SpeechSynthesisUtterance(l.text), v = voiceFor(l.role, l.text); if (v.voice) u.voice = v.voice; u.lang = v.voice?.lang || v.lang; u.pitch = v.pitch; u.rate = 1.05;
+  const silent = () => { if (now !== l || l.heard) return; l.heard = true; if (!warned) { warned = true; $("heard").textContent = "Your browser is not playing the voices. Click anywhere on the page once, and check that the tab and your speakers are not muted. Subtitles still work."; } quiet(); };
+  u.onstart = () => { l.heard = true; clearTimeout(l.timer); l.timer = setTimeout(done, 6000 + l.text.length * 130); if (warned) { warned = false; $("heard").textContent = ""; } };
+  u.onend = () => { if (l.heard) done(); else silent(); }; u.onerror = e => { if (now === l && e.error !== "canceled" && e.error !== "interrupted") { l.heard = false; silent(); } };
+  l.timer = setTimeout(silent, 5000); speechSynthesis.resume(); speechSynthesis.speak(u);
+}
+function say(id, role, text, {asked = false, talk = false, log = false} = {}) {
+  if (asked) hush();
+  (plain(text).match(/[^.!?।]{1,220}(?:[.!?।]+|\s|$)/g) || []).reduce((all, t) => { const end = all.length - 1; if (end >= 0 && (all[end] + t).length < 190) all[end] += t; else all.push(t); return all; }, []).forEach(t => { if (/[\p{L}\p{N}]/u.test(t)) lines.push({id, role, text:t.trim(), asked, talk, chat:log}); }); // short pieces: browsers cut off long speech
+  next();
+}
+const first = text => { const s = (plain(text.replace(/^(#.*|\s*\*\*[^*\n]{1,60}\*\*:?\s*)$/gm, "")).match(/^[^.!?।]+[.!?।]/) || [""])[0]; return s.length > 15 && s.length < 200 ? s : ""; };
+function meetingTalk() { hold = true; run.talk.forEach(t => say((run.nodes.find(n => n.role === t.role && n.parent === "lead") || {id:t.role}).id, t.role, t.line, {talk:true, log:true})); }
+function narrate(fresh) { // speak only about things that just changed
+  const say2 = (n, text) => say(n.id, n.role, text, {log:true});
+  if (heardRun.id !== run.id) {
+    hush(); $("chat").replaceChildren(); $("chatbox").hidden = true;
+    heardRun = {id:run.id, state:run.state, talked:!fresh, was:Object.fromEntries(run.nodes.map(n => [n.id, n.status]))};
+    if (fresh && run.state === "running") say("lead", "lead", `Team, we have a new task. ${plain(run.task).slice(0, 160)}. Give me a moment to plan who does what.`, {log:true});
+    else if (run.talk.length) { run.talk.forEach(t => chat(t.role, t.role, t.line)); }
+    $("again").hidden = !run.talk.length; return;
+  }
+  if (run.talk.length && !heardRun.talked) { heardRun.talked = true; $("again").hidden = false; meetingTalk(); }
+  for (const n of run.nodes) {
+    const was = heardRun.was[n.id]; heardRun.was[n.id] = n.status; if (was === n.status || n.id === "lead") continue;
+    const room = lines.filter(l => !l.talk).length < 4, before = n.depends_on.map(d => run.nodes.find(x => x.id === d)).find(Boolean), after = run.nodes.find(x => x.depends_on.includes(n.id));
+    if (n.status === "asking") say2(n, `Boss, I need you. ${n.title} can use paid AI, or I can make a free version.`);
+    else if (n.status === "failed") say2(n, `Sorry, I could not finish ${n.title}.`);
+    else if (n.parent === "lead" && room && n.status === "working") say2(n, before ? `Thanks, ${nameOf(before.id, before.role)}. I am starting ${n.title} now.` : `I am starting ${n.title}.`);
+    else if (n.parent === "lead" && room && n.status === "done") say2(n, `${after ? nameOf(after.id, after.role) : "Lead"}, ${n.title} is ready. ${first(n.result)}`);
+  }
+  if (heardRun.state === "running" && run.state !== "running") {
+    lines = lines.filter(l => l.talk); const short = (plain((run.answer || "").replace(/^#.*$/gm, "")).match(/[^.!?।]+[.!?।]+/g) || []).slice(0, 2).join(" ");
+    say("lead", "lead", run.state === "done" ? `Boss, we are finished. ${short}` : "The work has stopped.", {log:true});
+  }
+  heardRun.state = run.state;
+}
+$("again").onclick = () => { if (now || lines.length) { hush(); return; } run.talk.forEach(t => say(t.role, t.role, t.line)); };
+const voiceName = () => { $("voice").textContent = voiceOn ? "Agent voices: on" : "Agent voices: off"; $("voice").setAttribute("aria-pressed", voiceOn); };
+$("voice").hidden = !canTalk; voiceName(); if (canTalk) speechSynthesis.getVoices();
+$("voice").onclick = () => { voiceOn = !voiceOn; localStorage.setItem("voice", voiceOn ? "on" : "off"); voiceName(); if (voiceOn) say("lead", "lead", "Hello boss, I am your lead agent.", {asked:true}); else if (now) { speechSynthesis.cancel(); clearTimeout(now.timer); now = null; next(); } };
+$("mic").hidden = $("langbox").hidden = !Hear; $("lang").value = localStorage.getItem("lang") || "en-IN"; $("lang").onchange = () => localStorage.setItem("lang", $("lang").value);
+$("mic").onclick = () => {
+  if (ear) { ear.stop(); return; }
+  hush(); const before = $("task").value.trim(), mine = ear = new Hear(); let begin = false, problem = "", words = "";
+  Object.assign(mine, {lang:$("lang").value, continuous:true, interimResults:true});
+  mine.onresult = e => {
+    words = [...e.results].map(x => x[0].transcript.trim()).join(" ");
+    const cut = words.replace(/[\s,.]*\bstart (the )?team\b[\s.!]*$/i, ""); $("task").value = [before, cut].filter(Boolean).join(" ");
+    if (cut !== words && e.results[e.results.length - 1].isFinal) { begin = true; mine.stop(); }
+  };
+  mine.onerror = e => { problem = {"not-allowed":"The microphone is blocked. Allow it from the icon next to the web address, then try again.", "service-not-allowed":"This browser does not allow voice typing. Use Edge or Chrome.", "audio-capture":"No microphone was found.", network:"Voice typing needs the internet. Check your connection.", "no-speech":"I did not hear anything. Try again.", "language-not-supported":"This browser cannot hear that language."}[e.error] || (e.error === "aborted" ? "" : "Voice typing stopped. Try again."); };
+  mine.onend = () => { ear = null; $("mic").textContent = "Speak your task"; $("mic").setAttribute("aria-pressed", false); $("heard").textContent = problem || (words && !begin ? "Check the text, then press Start the team." : ""); if (begin && !$("go").disabled) $("go").click(); };
+  try { mine.start(); } catch (e) { ear = null; fail(e); return; }
+  $("mic").textContent = "Stop listening"; $("mic").setAttribute("aria-pressed", true); $("heard").textContent = "Listening. Say what you want, then say “start the team”.";
+};
+// ---------- accounts ----------
+const ACC = [
+  ["claude", "Claude", "The brain of every agent. Uses your Claude plan's limits.", "Log in with Claude"],
+  ["youtube", "YouTube", "Uploads videos and replies to comments, after you approve.", "Log in with Google", [["client_id", "Client ID"], ["client_secret", "Client secret"]],
+    ["Open console.cloud.google.com and create a project.", "Turn on “YouTube Data API v3” for it.", "Set up the consent screen. Then open [Audience](https://console.cloud.google.com/auth/audience), and under **Test users** add your own Gmail address.", "Under Clients, create a client of type “Desktop app”.", "Copy its client ID and secret here, then log in. While the app is in “Testing”, Google ends the login after 7 days, so you log in again then."]],
+  ["instagram", "Instagram", "Posts and replies, after you approve. Needs a Business or Creator account.", "Connect Instagram", [["key", "Access token"]],
+    ["At developers.facebook.com, open your app (it needs a business portfolio) and add the use case “Manage messaging & content on Instagram”.", "Press Customize > API setup with Unified login, and create a configuration.", "Under “Generate access tokens”, add your Instagram account. Accept the invite on instagram.com: Settings > Website permissions > Apps and websites > Tester invites.", "Press “Generate token”, log in, and paste the token here. Meta shows it only once."]],
+  ["fal", "AI images and video (fal.ai)", "Paid per use, and it asks you before each one. Without it you get free cards and simple videos.", "Save key", [["key", "API key"]]],
+  ["claude-api", "Claude API key (optional)", "Only if you prefer paying per use over your Claude plan.", "Save key", [["key", "API key"]]]];
+const WORD = {on:"Connected", off:"Not connected", problem:"Problem", waiting:"Waiting for you"};
+let accounts = {}, accTimer = null, online = false;
+const pill = (k, name = "") => el("span", {className:"pill " + accounts[k].state, textContent:name + WORD[accounts[k].state]});
+async function loadAccounts() {
+  const was = accounts.claude?.state; accounts = await api("/api/accounts");
+  $("links").replaceChildren(pill("claude", "Claude: "), pill("youtube", "YouTube: "), pill("instagram", "Instagram: "), pill("fal", "AI media: "), el("button", {textContent:"Connect accounts", onclick:() => showAccounts("")}), ...(online ? [el("form", {method:"post", action:"/logout"}, el("button", {textContent:"Log out"}))] : []));
+  if (!$("acclist").children.length || was !== accounts.claude.state || !$("acclist").contains(document.activeElement)) drawAccounts();
+  if (was === "waiting" && accounts.claude.state !== "waiting") said(accounts.claude.state === "on" ? "Claude is connected." : accounts.claude.note || "Claude login was not finished.", accounts.claude.state !== "on");
+  clearTimeout(accTimer); if (accounts.claude.state === "waiting") accTimer = setTimeout(() => loadAccounts().catch(fail), 2500);
+}
+function said(text, bad) { $("accsaid").textContent = text; $("accsaid").className = bad ? "st failed" : "st done"; $("accsaid").style.whiteSpace = "normal"; }
+function showAccounts(text, bad) { said(text, bad); drawAccounts(); if (!$("accounts").open) $("accounts").showModal(); }
+function drawAccounts() {
+  $("acclist").replaceChildren(...ACC.map(([id, name, what, action, fields = [], steps]) => {
+    const a = accounts[id], on = a.state === "on" || a.state === "problem", box = el("div", {className:"acc"}, el("div", {className:"row", style:"margin:0"}, el("h3", {textContent:name}), pill(id)), el("p", {className:"muted", textContent:a.note || what}));
+    const act = async (path, body) => {
+      box.querySelectorAll("button").forEach(b => b.disabled = true); said("", false);
+      try { const r = await api("/api/accounts/" + path, body); if (r.open) { location.href = r.open; return; } document.activeElement?.blur(); if (body.key) said(name + " is saved.", false); await loadAccounts(); drawAccounts(); }
+      catch (e) { said(e.message, true); box.querySelectorAll("button").forEach(b => b.disabled = false); }
+    };
+    if (a.state === "waiting") {
+      if (a.link) box.append(el("p", {}, el("a", {href:a.link, target:"_blank", rel:"noopener noreferrer", textContent:"Browser did not open? Open the login page"})));
+      box.append(el("button", {textContent:"Cancel login", onclick:() => act(id + "/disconnect", {})}));
+    } else if (on) { if (id !== "claude") box.append(el("button", {textContent:"Disconnect", onclick:() => act(id + "/disconnect", {})})); }
+    else {
+      if (steps) box.append(el("details", {}, el("summary", {textContent:"How to get this"}), el("ol", {}, ...steps.map(t => { const li = el("li"); inline(li, t); return li; }))));
+      const form = el("form", {onsubmit:e => { e.preventDefault(); act(id, Object.fromEntries(new FormData(form))); }});
+      fields.forEach(([k, label]) => form.append(el("label", {}, label, el("input", {name:k, required:true, autocomplete:"off", spellcheck:false, type:k === "client_id" ? "text" : "password"}))));
+      form.append(el("button", {className:"main", textContent:action})); box.append(form);
+      if (id === "youtube") { const tip = el("p", {className:"muted", style:"margin-top:10px"}); inline(tip, "**Google says “Access blocked”?** Open [Audience](https://console.cloud.google.com/auth/audience), press **Add users** under Test users, add your Gmail address, save, and log in again."); box.append(tip); }
+    }
+    return box;
+  }));
+}
+$("accclose").onclick = () => $("accounts").close();
+
+$("go").onclick = async () => {
+  $("error").textContent = "";
+  const task = $("task").value.trim();
+  if (task.length < 3) { fail(new Error("Write what the team should do first.")); $("task").focus(); return; }
+  if ($("brain").value === "claude-code" && accounts.claude?.state !== "on") { showAccounts("Log in to Claude first, or choose Demo as the brain.", true); return; }
+  $("go").disabled = true;
+  try { const r = await api("/api/runs", {task, brain:$("brain").value}); picked = "lead"; follow(r.id, true); }
+  catch (e) { fail(e); $("go").disabled = false; }
+};
+$("stop").onclick = () => api(`/api/runs/${run.id}/stop`, {}).catch(fail);
+setInterval(() => { if (run?.state === "running") document.querySelectorAll("[data-time]").forEach(s => { const n = run.nodes.find(x => x.id === s.dataset.time); if (n) s.textContent = LABEL[n.status] + seconds(n); }); }, 1000);
+
+(async () => {
+  const s = await api("/api/status"); online = s.online;
+  if (online) $("keep").textContent = "Keys you type here are lost when the server restarts. To keep them, add them in Render under Environment.";
+  roster = s.team; team = Object.fromEntries(s.team.map(t => [t.role, t.name])); if (!run) drawTeam();
+  $("ideas").append(...[["Make a reel", "Research what is trending in AI tools, write a 30 second reel, make the cover and video, and prepare it for Instagram and YouTube."], ["Plan my week", "Plan 7 days of content for my channel, with a hook and caption for each day."], ["Reply to comments", "Read the new comments on my posts and draft friendly replies for me to approve."], ["Find ways to earn", "Find realistic ways for my channel to earn money this month, and write one pitch I can send."]].map(([name, text]) => el("button", {textContent:name, onclick:() => { $("task").value = text; $("task").focus(); }})));
+  const names = {api:"Claude API", "claude-code":"Claude Code on this PC", demo:"Demo (free, no AI)"};
+  $("brain").append(...Object.entries(s.brains).map(([k, ok]) => el("option", {value:k, textContent:names[k] + (ok ? "" : " (not set up)"), disabled:!ok, selected:k === s.default})));
+  if (s.latest && !source) follow(s.latest);
+  await loadAccounts();
+  library = await api("/api/library"); await drawOutbox();
+  const back = new URLSearchParams(location.search);
+  if (back.has("connected") || back.has("problem")) { history.replaceState(null, "", "/"); showAccounts(back.get("problem") || back.get("connected") + " is connected.", back.has("problem")); }
+})().catch(fail);
+</script>
+<script type="module">
+try {
+  const { createOffice } = await import("./static/office.js");
+  const s = await (await fetch("/api/status")).json();
+  const office = createOffice($("office"), {names:Object.fromEntries(s.team.map(t => [t.role, t.name])), onPick:id => { picked = id; draw(); }});
+  let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = () => { office.setStill(still); $("motion").textContent = still ? "Turn movement on" : "Pause movement"; };
+  $("motion").onclick = () => { still = !still; show(); }; $("reset").onclick = office.resetView; $("closer").onclick = () => office.zoom(.8); $("farther").onclick = () => office.zoom(1.25);
+  const moods = ["day", "evening", "night"], lightName = () => { $("lightb").textContent = "Light: " + office.mood(); };
+  $("lightb").onclick = () => { office.setMood(moods[(moods.indexOf(office.mood()) + 1) % 3]); lightName(); }; lightName();
+  $("watch").append(...[["", "View their work"], ["busy", "Movie: whoever is busy"], ["lead", "Movie: Lead agent"], ...s.team.map(t => [t.role, "Movie: " + t.name])].map(([value, textContent]) => el("option", {value, textContent})));
+  $("watch").onchange = () => office.watch($("watch").value || null); $("exitfilm").onclick = () => office.watch(null);
+  office.onWatchChange(id => { $("watch").value = id || ""; $("exitfilm").hidden = !id; });
+  $("fullb").onclick = () => document.fullscreenElement ? document.exitFullscreen() : $("office").requestFullscreen().catch(fail);
+  document.onfullscreenchange = () => { $("fullb").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen"; };
+  show(); window.officeView = office; portraits = office.portraits; shown = ""; if (run) draw(); else drawTeam();
+} catch (e) {
+  console.error(e); $("office").style.height = "auto";
+  $("office").replaceChildren(el("p", {id:"nogl", textContent:"The 3D office could not start in this browser (3D graphics may be turned off). Everything else still works below."}));
+}
+</script>
+</body>
+</html>
