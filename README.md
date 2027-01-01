@@ -89,7 +89,7 @@ Choose an agent in **View their work** (or click a character). The camera films 
 ## Put it online (Docker and Render)
 
 - Try the image here: `docker build -t my-office .`, then `docker run -p 127.0.0.1:8080:8765 -e APP_PASSWORD="at least 12 characters" my-office` and open http://localhost:8080.
-- On Render: **New > Blueprint**, choose this repository, and fill in the values it asks for. Choose your own `APP_PASSWORD`; the other values are in the `.env` file on your PC.
+- On Render: **New > Blueprint**, choose this repository. Then open the service's **Environment** page: copy `APP_PASSWORD` to log in, and use **Add from .env** to add your keys.
 - The brain online is the Claude API, which is paid per use. Claude Code and **My videos** stay on the PC.
 - On Render's free plan the app sleeps when unused and forgets the outbox and results when it restarts. Run only one copy for your accounts at a time, so a comment is not answered twice.
 - To log in to YouTube online, use a Google client of type "Web application" with the redirect `https://YOUR-NAME.onrender.com/oauth/youtube`. Copying the `YT_` values from your PC needs no new login.

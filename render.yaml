@@ -1,4 +1,6 @@
-# Render: New > Blueprint > choose this repository. Render asks for the values marked "sync: false".
+# Render: New > Blueprint > choose this repository.
+# After the first deploy, open the service > Environment: copy APP_PASSWORD to log in, and add your keys
+# ("Add from .env" takes your whole .env file at once). The brain also needs ANTHROPIC_API_KEY, paid per use.
 services:
   - type: web
     name: my-office
@@ -6,25 +8,7 @@ services:
     plan: free
     healthCheckPath: /healthz
     envVars:
-      - key: APP_PASSWORD # at least 12 characters; you type it to open the dashboard
-        sync: false
-      - key: ANTHROPIC_API_KEY # the brain; paid per use. Without it only the demo works
-        sync: false
+      - key: APP_PASSWORD # a long random password made by Render; you may change it (at least 12 characters)
+        generateValue: true
       - key: MAX_PARALLEL
         value: "2"
-      - key: IG_HOST
-        value: graph.facebook.com
-      - key: IG_USER_ID
-        sync: false
-      - key: IG_ACCESS_TOKEN
-        sync: false
-      - key: YT_CLIENT_ID
-        sync: false
-      - key: YT_CLIENT_SECRET
-        sync: false
-      - key: YT_REFRESH_TOKEN
-        sync: false
-      - key: YT_CHANNEL_ID
-        sync: false
-      - key: FAL_KEY
-        sync: false
