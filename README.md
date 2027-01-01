@@ -8,7 +8,17 @@ comment replier, money agent.
 
 ## Start
 
-Double-click `start.bat`, or run `python app.py` and open http://127.0.0.1:8765. Choose **Demo** first: it is free and uses no AI.
+You need Python 3.12 or newer, and ffmpeg for videos. It was built and tested on Windows.
+
+```
+git clone https://github.com/Harsha56858/my-offfice.git
+cd my-offfice
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:8765. On Windows you can double-click `start.bat` instead. Choose **Demo** first: it is free and uses no AI.
+Everyone connects their own accounts and keys; none come with this project.
 
 ## Connect the real things
 
@@ -39,7 +49,7 @@ It is built in code with three.js (MIT licence, in `static/vendor`) and needs no
 
 - Nothing is posted or replied until you approve it in the outbox. Each item is sent at most once.
 - Paid image and video models ask you first, every time.
-- The dashboard is reachable only from this PC. Keep `.env` private.
+- The dashboard is reachable only from this PC, unless you put it online, where it needs a password. Never commit or share `.env`.
 - The money agent finds clients, offers and pitches. It does not trade, bet or promise income.
 
 ## Change the team
@@ -59,6 +69,17 @@ Your Google app is in "Testing". Open https://console.cloud.google.com/auth/audi
 
 The **My videos** tab in the outbox lists finished videos from `data/library.json` and plays them from where they are. **Prepare for YouTube** puts one under "To approve"; nothing is uploaded until you approve it. **Prepare for Instagram** does the same for a reel; Instagram posts are public at once. Files over Instagram's limits are sent as a lighter temporary copy. **Open folder** copies the caption and shows the file, to post by hand.
 
+The list is empty until you make `data/library.json`:
+
+```json
+{"folder": "C:/path/to/videos", "videos": [
+  {"id": "my-reel", "file": "my-reel.mp4", "title": "My first reel", "group": "Reels",
+   "text": "Caption to post", "tags": ["ai"], "note": "", "ai": false, "thumb": 2}
+]}
+```
+
+`ai` says whether the video is AI-made, `note` is a warning shown before posting, and `thumb` is the second used for the picture.
+
 ## Movie view
 
 Choose an agent in **View their work** (or click a character). The camera films them as they walk, work and hand things over. With no work to do, they take breaks.
@@ -70,3 +91,7 @@ Choose an agent in **View their work** (or click a character). The camera films 
 - The brain online is the Claude API, which is paid per use. Claude Code and **My videos** stay on the PC.
 - On Render's free plan the app sleeps when unused and forgets the outbox and results when it restarts. Run only one copy for your accounts at a time, so a comment is not answered twice.
 - To log in to YouTube online, use a Google client of type "Web application" with the redirect `https://YOUR-NAME.onrender.com/oauth/youtube`. Copying the `YT_` values from your PC needs no new login.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Ideas and fixes are welcome as issues or pull requests.
